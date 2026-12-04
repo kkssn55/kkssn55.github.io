@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kkssn55.github.io/sitemap.xml
-Sitemap: https://kkssn55.github.io/ashbell/sitemap.xml
+Sitemap: https://studioashbell.com/sitemap.xml
+Sitemap: https://studioashbell.com/ashbell/sitemap.xml

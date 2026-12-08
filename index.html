@@ -209,6 +209,42 @@
       color: var(--muted);
     }
     .facts strong { color: var(--gold); font-size: 17px; margin-right: 4px; }
+    .feature { margin: 30px 0 0; }
+    .feature img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .shots img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a0810;
+    }
+    @media (max-width: 540px) {
+      .shots {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 4px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+      }
+      .shots::-webkit-scrollbar { display: none; }
+      .shots li { flex: 0 0 auto; width: 62vw; scroll-snap-align: start; }
+    }
     .links {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -265,6 +301,16 @@
       <li><strong>14</strong>보스</li>
       <li><strong>9</strong>영웅</li>
       <li><strong>61</strong>유물</li>
+    </ul>
+
+    <figure class="feature">
+      <img src="assets/feature-ko.webp" width="1024" height="500" alt="어두운 성당 앞 다리 위로 네 명의 영웅이 걸어가는 애쉬벨 키아트" />
+    </figure>
+
+    <ul class="shots">
+      <li><img src="assets/shot-01.webp" width="480" height="1043" alt="주사위 두 개를 굴려 공격과 방어를 고르는 전투 화면" loading="lazy" /></li>
+      <li><img src="assets/shot-02.webp" width="480" height="1043" alt="이셀의 이야기와 능력, 강화를 살펴보는 영웅 화면" loading="lazy" /></li>
+      <li><img src="assets/shot-03.webp" width="480" height="1043" alt="백 번 죽은 불멸왕과 맞서 보스 기믹을 읽는 전투 화면" loading="lazy" /></li>
     </ul>
 
     <section>

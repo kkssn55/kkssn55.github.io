@@ -37,7 +37,7 @@ function check(file, required) {
     if (!attrs.includes('type="audio/mpeg"') || bytes.toString('base64') !== data ||
         createHash('sha256').update(bytes).digest('hex') !== hash)
       report(id, '게임용 MP3 불일치 · ' + source);
-    if (file === 'index.html' && !attrs.includes('data-original="' + source + '"'))
+    if (file === 'classic/index.html' && !attrs.includes('data-original="' + source + '"'))
       report(id, '원본 이름 불일치 · ' + source);
   }
   for (const id of pending) report(id, '녹음 누락');
@@ -45,7 +45,7 @@ function check(file, required) {
     report('?', '등록되지 않은 오디오 경로');
 }
 
-check('index.html', game);
+check('classic/index.html', game);
 check('SFX.html', guide);
 if (messages.length) {
   console.error(messages.join('\n'));

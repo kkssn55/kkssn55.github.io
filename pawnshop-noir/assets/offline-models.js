@@ -1,1 +1,1 @@
-globalThis.PawnshopModels = {}
+globalThis.PawnshopModels = []

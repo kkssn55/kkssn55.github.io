@@ -29,7 +29,7 @@ window.addEventListener('message', function(ev){
     send({ch:'onestore-h5', v:'1.0', msg:{requestId:m.requestId, success:true, data:{
       playerId:'test-player-0001', locale:'ko-KR', userLanguage:'ko', userCountry:'KR', ringerSilent:false,
       safeArea:{top:24, bottom:0, left:0, right:0},
-      supportedActions:['core.getConfig','core.ready','lifecycle.backPressed']
+      supportedActions:['core.getConfig','core.ready','core.loadingProgress','core.quit','core.restart','core.backConsumed','ui.openDeeplink']
     }}});
   } else if (m.requestId) {
     send({ch:'onestore-h5', v:'1.0', msg:{requestId:m.requestId, success:true, data:{}}});

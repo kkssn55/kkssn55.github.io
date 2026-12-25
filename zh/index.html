@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Ashbell — 獨立遊戲工作室</title>
+<meta name="description" content="Studio Ashbell 是一家韓國的獨立遊戲工作室，製作《艾許貝爾 The Endless Roll》、《起司貓烘焙坊》、《當鋪黑色電影》與《騙子的天秤》。">
+<link rel="canonical" href="https://studioashbell.com/zh/">
+<link rel="alternate" hreflang="ko" href="https://studioashbell.com/">
+<link rel="alternate" hreflang="en" href="https://studioashbell.com/en/">
+<link rel="alternate" hreflang="ja" href="https://studioashbell.com/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://studioashbell.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://studioashbell.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Ashbell — 獨立遊戲工作室">
+<meta property="og:description" content="Studio Ashbell 是一家韓國的獨立遊戲工作室，製作《艾許貝爾 The Endless Roll》、《起司貓烘焙坊》、《當鋪黑色電影》與《騙子的天秤》。">
+<meta property="og:image" content="https://studioashbell.com/assets/feature-ko.webp">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#070605">
+<style>
+:root{
+  --bg:#070605; --bg2:#0e0c09; --card:#14110c; --line:#2a2317;
+  --gold:#d4a94e; --gold2:#f0d48a; --ember:#ff9a3c;
+  --text:#f3ead8; --muted:#b8ab90; --dim:#8a7f68;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);
+  background:rgba(7,6,5,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:14px}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.brand small{display:block;letter-spacing:.28em;font-size:10px;color:var(--gold);font-weight:700}
+.nav-right{display:flex;align-items:center;gap:24px}
+.menu{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.menu a:hover{color:var(--gold2)}
+.lang{display:flex;align-items:center;gap:4px;padding-left:20px;border-left:1px solid var(--line)}
+.lang a{font-size:13px;font-weight:700;color:var(--muted);padding:5px 10px;border-radius:999px;
+  border:1px solid transparent;line-height:1.35;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.lang a:hover{color:var(--gold2);border-color:var(--line)}
+.lang a[aria-current="page"]{color:var(--gold2);background:rgba(212,169,78,.14);border-color:rgba(212,169,78,.55)}
+@media(max-width:820px){
+  .menu{display:none}
+  .nav-right{gap:0}
+  .lang{padding-left:0;border-left:0}
+}
+@media(max-width:560px){
+  .nav{height:auto;flex-wrap:wrap;gap:7px;padding-top:9px;padding-bottom:10px}
+  .nav-right{width:100%}
+  .lang{width:100%;gap:6px}
+  .lang a{flex:1;text-align:center;padding:6px 4px;border-color:var(--line);background:rgba(255,255,255,.02)}
+  .lang a[aria-current="page"]{background:rgba(212,169,78,.16);border-color:rgba(212,169,78,.6)}
+}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:96px 24px 84px;overflow:hidden;
+  background:radial-gradient(720px 420px at 50% 18%,rgba(212,169,78,.18),transparent 65%),
+             radial-gradient(520px 320px at 50% 110%,rgba(255,154,60,.10),transparent 65%),var(--bg)}
+.hero img.ci{width:min(340px,72vw);aspect-ratio:1;object-fit:cover;border-radius:24px;
+  border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 90px rgba(212,169,78,.16)}
+.eyebrow{margin:34px 0 10px;letter-spacing:.42em;font-size:12px;color:var(--gold);font-weight:800}
+h1{margin:0;font-size:clamp(38px,6vw,64px);line-height:1.12;letter-spacing:-.02em}
+h1 .gold{color:var(--gold2)}
+.lead{max-width:640px;margin:22px auto 0;color:var(--muted);font-size:17px}
+.cta{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn:hover{filter:brightness(1.07)}
+
+/* sections */
+section{padding:84px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{letter-spacing:.36em;font-size:11px;color:var(--gold);font-weight:800;margin:0 0 10px}
+h2{margin:0 0 14px;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:680px;margin:0}
+
+/* games */
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;
+  display:flex;flex-direction:column;gap:10px;transition:.2s}
+.card:hover{border-color:#4a3d22;transform:translateY(-2px)}
+.card.featured{grid-column:1/-1;background:
+  radial-gradient(600px 300px at 85% 0%,rgba(212,169,78,.16),transparent 60%),var(--card)}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.14em;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--gold2)}
+.badge.live{background:rgba(212,169,78,.14)}
+.badge.dev{color:var(--muted)}
+.badge.private{color:#ff9a8a;border-color:#4a2a22}
+.card h3{margin:2px 0 0;font-size:24px;letter-spacing:-.01em}
+.card h3 span{color:var(--dim);font-size:15px;font-weight:600;margin-left:8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .links{margin-top:auto;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.card .links span{color:var(--gold2)}
+.card .links a:hover{text-decoration:underline}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.meta b{color:var(--text);font-size:16px}
+
+/* about / intro */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:760px){.values{grid-template-columns:1fr}}
+.value{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.value b{color:var(--gold2)}
+.value p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+footer{padding:56px 0 64px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--gold2)}
+.draft-note{margin-top:28px;padding:14px 18px;border:1px dashed #4a3d22;border-radius:12px;color:var(--gold2);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="/assets/studio-ashbell-ci.webp" alt="Studio Ashbell CI">
+      <span>STUDIO ASHBELL<small>獨立遊戲工作室</small></span>
+    </a>
+    <div class="nav-right">
+      <nav class="menu" aria-label="主選單">
+        <a href="#games">遊戲</a>
+        <a href="#about">工作室</a>
+        <a href="#contact">聯絡</a>
+      </nav>
+      <nav class="lang" aria-label="語言">
+        <a href="/" lang="ko" hreflang="ko" data-lang="ko">한국어</a>
+        <a href="/en/" lang="en" hreflang="en" data-lang="en">English</a>
+        <a href="/ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a>
+        <a href="/zh/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh" aria-current="page">中文</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="ci" src="/assets/studio-ashbell-ci.webp" alt="Studio Ashbell CI — 金色鐘與火焰">
+    <p class="eyebrow">STUDIO ASHBELL</p>
+    <h1>當灰燼中的鐘聲響起，<br><span class="gold">故事就此展開。</span></h1>
+    <p class="lead">Studio Ashbell 是一家獨立遊戲工作室，做出即使失敗也能重新擲骰、結束後故事仍會留在心裡的遊戲。</p>
+    <div class="cta"><a class="btn primary" href="#games">查看遊戲</a><a class="btn ghost" href="#about">認識工作室</a></div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <p class="kicker">GAMES</p>
+      <h2>遊戲</h2>
+      <p class="sub">從已推出的作品到開發中的專案，這些都是 Studio Ashbell 的故事。</p>
+      <div class="grid">
+        <a class="card featured" href="https://kkssn55.itch.io/ashbell-the-endless-roll">
+          <span class="badge live">已推出</span>
+          <h3>艾許貝爾 <span>The Endless Roll</span></h3>
+          <p>擲骰攀登高塔的 Roguelite。即使失敗也能重新擲骰，一個選擇會一路延續到結局。</p>
+          <div class="links"><span>在 itch.io 上查看 →</span></div>
+        </a>
+        <a class="card" href="/cheese-cat-bakery/">
+          <span class="badge dev">開發中</span>
+          <h3>起司貓烘焙坊</h3>
+          <p>由貓咪們經營的烘焙坊經營模擬遊戲。持續營業把店鋪做大，出餐與製作則以半自動方式進行。</p>
+        <div class="links"><span>查看詳情 →</span></div></a>
+        <a class="card" href="https://kkssn55.itch.io/pawnshop-noir">
+          <span class="badge live">已公開</span>
+          <h3>當鋪黑色電影 <span>Pawnshop Noir</span></h3>
+          <p>雨夜的當鋪，15 分鐘的鑽石分歧。必須用 UV 鑑定找出隱藏的痕跡，才能追問出真相。</p>
+          <div class="links"><span>在 itch.io 上查看 →</span></div>
+        </a>
+        <a class="card" href="https://youtu.be/3E-LaZqheh4">
+          <span class="badge dev">開發中</span>
+          <h3>騙子的天秤</h3>
+          <p>在天秤上擺放真實與謊言的故事。該相信什麼，又該欺騙什麼？</p>
+        <div class="links"><span>觀看 YouTube 預告 →</span></div></a>
+        <a class="card" href="/coming-soon/">
+          <span class="badge dev">未公開專案</span>
+          <h3>未公開專案</h3>
+          <p>知名 IP 將以冒險遊戲之姿重生？</p>
+          <p>詳細內容目前仍是秘密，敬請期待公開。</p>
+        <div class="links"><span>查看詳情 →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">ABOUT</p>
+        <h2>Studio Ashbell</h2>
+        <p class="sub">Studio Ashbell 是一家獨立遊戲工作室。
+          「Ashbell」由 ash（灰燼）與 bell（鐘）組成——在燃燒殆盡之後，再次鳴響的聲音。
+          我們追求的是即使失敗也能重新擲骰、結束後故事仍會留下的遊戲。</p>
+        <div class="values">
+          <div class="value"><b>選擇的重量</b><p>一個決定會一路延續到結局。</p></div>
+          <div class="value"><b>小而濃密</b><p>無論是短篇故事還是漫長旅程，都能玩到最後。</p></div>
+          <div class="value"><b>有手感的演出</b><p>過場動畫與遊玩之間不中斷的遊戲內演出。</p></div>
+        </div>
+      </div>
+      <img src="/assets/intro-wide.webp" alt="Studio Ashbell 遊戲開場畫面 — 金色鐘標誌">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <p class="kicker">CONTACT</p>
+      <h2>聯絡我們</h2>
+      <p class="sub">媒體採訪、合作與客服諮詢，請透過以下方式聯絡我們。官方管道將以 Studio Ashbell 名義回覆。</p>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn primary" href="/presskit/">媒體資料包</a>
+        <a class="btn ghost" href="/support/">客戶支援</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Studio Ashbell</span>
+    <span>
+      <a href="/presskit/">媒體資料包</a> · <a href="/" lang="ko" hreflang="ko" data-lang="ko">한국어</a> · <a href="/en/" lang="en" hreflang="en" data-lang="en">English</a> · <a href="/ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a> · <a href="/zh/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh">中文</a> ·
+      <a href="/support/">客戶支援</a> · <a href="/privacy/">隱私權政策</a> · <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[data-lang]'):null;
+  if(!a) return;
+  try{ localStorage.setItem('sa_lang', a.getAttribute('data-lang')); }catch(_){}
+});
+</script>
+</body>
+</html>

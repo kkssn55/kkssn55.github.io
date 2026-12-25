@@ -1,49 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Ashbell — Ashbell: The Endless Roll | iOS & Android</title>
-<meta name="description" content="Studio Ashbell is an indie game studio in South Korea. Ashbell: The Endless Roll is a dark-fantasy dice roguelike for iOS and Android: 30 floors, 14 bosses, 9 heroes, 61 relics.">
+<title>Studio Ashbell — Indie Game Studio</title>
+<meta name="description" content="Studio Ashbell is an indie game studio in South Korea, creating Ashbell: The Endless Roll, Cheese Cat Bakery, Pawnshop Noir and Scales of the Swindler.">
 <link rel="canonical" href="https://studioashbell.com/en/">
 <link rel="alternate" hreflang="ko" href="https://studioashbell.com/">
 <link rel="alternate" hreflang="en" href="https://studioashbell.com/en/">
+<link rel="alternate" hreflang="ja" href="https://studioashbell.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://studioashbell.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Studio Ashbell — Ashbell: The Endless Roll">
-<meta property="og:description" content="A dice roguelike RPG for iOS and Android. Roll two dice and climb the 30-floor tower.">
+<meta property="og:title" content="Studio Ashbell — Indie Game Studio">
+<meta property="og:description" content="Studio Ashbell is an indie game studio in South Korea, creating Ashbell: The Endless Roll, Cheese Cat Bakery, Pawnshop Noir and Scales of the Swindler.">
 <meta property="og:image" content="https://studioashbell.com/assets/feature-ko.webp">
-<meta name="theme-color" content="#0b0a12">
+<meta name="theme-color" content="#070605">
 <style>
-:root{--bg:#0b0a12;--card:#171422;--line:#3a334d;--ink:#f7f1e5;--muted:#cfc4ae;--gold:#ffc978}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.75}
-main{max-width:880px;margin:0 auto;padding:56px 24px 80px}a{color:var(--gold)}.eyebrow{color:var(--gold);letter-spacing:.14em;font-size:13px;font-weight:700}
-h1{font-size:clamp(36px,6vw,60px);line-height:1.12;margin:10px 0}h2{margin:48px 0 14px;font-size:26px}.lead{color:var(--muted);font-size:18px}
-.hero{width:100%;height:auto;border:1px solid var(--line);border-radius:18px;margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.card p,.muted{color:var(--muted)}
-.stats{display:flex;gap:32px;flex-wrap:wrap;margin:28px 0}.stats b{display:block;font-size:32px;color:var(--gold)}.stats span{color:var(--muted)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
-.btn{display:inline-block;background:var(--gold);color:#1a1206;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px;margin:6px 8px 6px 0}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}footer{border-top:1px solid var(--line);margin-top:56px;padding-top:24px;color:var(--muted)}
+:root{
+  --bg:#070605; --bg2:#0e0c09; --card:#14110c; --line:#2a2317;
+  --gold:#d4a94e; --gold2:#f0d48a; --ember:#ff9a3c;
+  --text:#f3ead8; --muted:#b8ab90; --dim:#8a7f68;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);
+  background:rgba(7,6,5,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:14px}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.brand small{display:block;letter-spacing:.28em;font-size:10px;color:var(--gold);font-weight:700}
+.menu{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.menu a:hover{color:var(--gold2)}
+@media(max-width:640px){.menu{display:none}}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:96px 24px 84px;overflow:hidden;
+  background:radial-gradient(720px 420px at 50% 18%,rgba(212,169,78,.18),transparent 65%),
+             radial-gradient(520px 320px at 50% 110%,rgba(255,154,60,.10),transparent 65%),var(--bg)}
+.hero img.ci{width:min(340px,72vw);aspect-ratio:1;object-fit:cover;border-radius:24px;
+  border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 90px rgba(212,169,78,.16)}
+.eyebrow{margin:34px 0 10px;letter-spacing:.42em;font-size:12px;color:var(--gold);font-weight:800}
+h1{margin:0;font-size:clamp(38px,6vw,64px);line-height:1.12;letter-spacing:-.02em}
+h1 .gold{color:var(--gold2)}
+.lead{max-width:640px;margin:22px auto 0;color:var(--muted);font-size:17px}
+.cta{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn:hover{filter:brightness(1.07)}
+
+/* sections */
+section{padding:84px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{letter-spacing:.36em;font-size:11px;color:var(--gold);font-weight:800;margin:0 0 10px}
+h2{margin:0 0 14px;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:680px;margin:0}
+
+/* games */
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;
+  display:flex;flex-direction:column;gap:10px;transition:.2s}
+.card:hover{border-color:#4a3d22;transform:translateY(-2px)}
+.card.featured{grid-column:1/-1;background:
+  radial-gradient(600px 300px at 85% 0%,rgba(212,169,78,.16),transparent 60%),var(--card)}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.14em;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--gold2)}
+.badge.live{background:rgba(212,169,78,.14)}
+.badge.dev{color:var(--muted)}
+.badge.private{color:#ff9a8a;border-color:#4a2a22}
+.card h3{margin:2px 0 0;font-size:24px;letter-spacing:-.01em}
+.card h3 span{color:var(--dim);font-size:15px;font-weight:600;margin-left:8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .links{margin-top:auto;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.card .links span{color:var(--gold2)}
+.card .links a:hover{text-decoration:underline}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.meta b{color:var(--text);font-size:16px}
+
+/* about / intro */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:760px){.values{grid-template-columns:1fr}}
+.value{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.value b{color:var(--gold2)}
+.value p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+footer{padding:56px 0 64px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--gold2)}
+.draft-note{margin-top:28px;padding:14px 18px;border:1px dashed #4a3d22;border-radius:12px;color:var(--gold2);font-size:13px}
 </style>
 </head>
-<body><main>
-<p class="eyebrow">STUDIO ASHBELL · 스튜디오 애쉬벨</p>
-<h1>Ashbell:<br>The Endless Roll</h1>
-<p class="lead">Studio Ashbell is an indie game studio in South Korea. Roll two dice, choose your path, and climb the 30-floor tower in this dark-fantasy dice roguelike for iOS and Android.</p>
-<p><a class="btn" href="https://apps.apple.com/app/id6833347650">App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll">Google Play</a><a class="btn ghost" href="/ashbell/play/">Free web demo</a><a class="btn ghost" href="https://www.youtube.com/watch?v=F3OeuwKuyJU">Official trailer</a></p>
-<div class="stats"><div><b>30</b><span>floors</span></div><div><b>14</b><span>bosses</span></div><div><b>9</b><span>heroes</span></div><div><b>61</b><span>relics</span></div></div>
-<img class="hero" src="/assets/feature-ko.webp" alt="Ashbell key art" width="1024" height="500">
-<h2>Latest update</h2>
-<div class="grid">
-<div class="card"><h3>iOS 1.0.8 (144)</h3><p>Submitted on December 13, 2026 and currently awaiting App Store review. It will go live after approval.</p></div>
-<div class="card"><h3>Android 1.1.1 (158)</h3><p>Submitted on December 13, 2026 and currently in Google Play review. It will go live after review is complete.</p></div>
-<div class="card"><h3>What's included</h3><p>Another Tower content and updates related to the remove-ads in-app purchase. The current store version remains playable until the update is approved.</p></div>
-</div>
-<h2>Screenshots</h2>
-<div class="shots"><img src="/assets/shot-01.webp" alt="Ashbell screenshot 1" loading="lazy"><img src="/assets/shot-02.webp" alt="Ashbell screenshot 2" loading="lazy"><img src="/assets/shot-03.webp" alt="Ashbell screenshot 3" loading="lazy"></div>
-<h2>Press & contact</h2>
-<p>Key art, screenshots, fact sheet and coverage links are in the <a href="/presskit/">press kit</a>. For press and business inquiries, contact <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a>.</p>
-<p><a href="/ashbell/">Official game site</a> · <a href="/support/">Support</a> · <a href="/privacy/">Privacy policy</a> · <a href="/">한국어</a></p>
-<footer>© 2026 Studio Ashbell (스튜디오 애쉬벨)</footer>
-</main><style>/* mobile overflow fixes (2026-12-13) */@media (max-width:640px){html,body{overflow-x:hidden!important}*,*::before,*::after{box-sizing:border-box}img,video,iframe,svg,canvas{max-width:100%!important}img,video{height:auto!important}main,section,article,header,footer,div,li,dd,dt,td,th{min-width:0}p,li,dd,dt,td,th,h1,h2,h3,h4,a{overflow-wrap:break-word}a[href^="mailto:"]{overflow-wrap:anywhere}table{width:100%;max-width:100%}th,td{overflow-wrap:anywhere}pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}dl{grid-template-columns:minmax(64px,88px) minmax(0,1fr)!important;column-gap:12px!important}dd{margin-left:0!important;overflow-wrap:anywhere}.grid,.cards,.features,.updates,.assets,.shots{grid-template-columns:minmax(0,1fr)!important}.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats{gap:18px!important}.btn,.cta a{max-width:100%;white-space:normal;text-align:center}.cta a{display:inline-flex;align-items:center;min-height:44px}footer a,nav a{display:inline-block;padding-top:6px;padding-bottom:6px}main{padding-left:18px!important;padding-right:18px!important}}</style></body>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="/assets/studio-ashbell-ci.webp" alt="Studio Ashbell CI">
+      <span>STUDIO ASHBELL<small>Indie Game Studio</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#games">Games</a>
+      <a href="#about">Studio</a>
+      <a href="#contact">Contact</a>
+      <a href="/">한국어</a>
+      <a href="/en/">English</a>
+      <a href="/ja/">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="ci" src="/assets/studio-ashbell-ci.webp" alt="Studio Ashbell CI — golden bell and flame">
+    <p class="eyebrow">STUDIO ASHBELL</p>
+    <h1>When the bell rings from the ashes,<br><span class="gold">the story begins.</span></h1>
+    <p class="lead">Studio Ashbell is an indie game studio making games where you roll again after every failure, and the story stays with you after the end.</p>
+    <div class="cta"><a class="btn primary" href="#games">View games</a><a class="btn ghost" href="#about">About the studio</a></div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <p class="kicker">GAMES</p>
+      <h2>Games</h2>
+      <p class="sub">From released titles to projects in development, these are the stories of Studio Ashbell.</p>
+      <div class="grid">
+        <a class="card featured" href="https://kkssn55.itch.io/ashbell-the-endless-roll">
+          <span class="badge live">Released</span>
+          <h3>Ashbell <span>The Endless Roll</span></h3>
+          <p>A roguelite about rolling dice to climb the tower. Roll again after every failure, and a single choice carries through to the ending.</p>
+          <div class="links"><span>View on itch.io →</span></div>
+        </a>
+        <a class="card" href="/cheese-cat-bakery/">
+          <span class="badge dev">In development</span>
+          <h3>Cheese Cat Bakery</h3>
+          <p>A bakery management sim run by cats. Keep the shop open and grow the bakery while serving and baking flow semi-automatically.</p>
+        <div class="links"><span>Learn more →</span></div></a>
+        <a class="card" href="https://kkssn55.itch.io/pawnshop-noir">
+          <span class="badge live">Available</span>
+          <h3>Pawnshop Noir</h3>
+          <p>A pawnshop on a rainy night, a fifteen-minute diamond twist. Only by finding hidden traces with UV appraisal can you press for the truth.</p>
+          <div class="links"><span>View on itch.io →</span></div>
+        </a>
+        <a class="card" href="https://youtu.be/3E-LaZqheh4">
+          <span class="badge dev">In development</span>
+          <h3>Scales of the Swindler</h3>
+          <p>A story about weighing truth and lies on the scales. What will you believe, and what will you deceive?</p>
+        <div class="links"><span>Watch the YouTube teaser →</span></div></a>
+        <a class="card" href="/coming-soon/">
+          <span class="badge dev">Unannounced project</span>
+          <h3>Unannounced Project</h3>
+          <p>A well-known IP reborn as an adventure?</p>
+          <p>The details are still a secret. Stay tuned for the reveal.</p>
+        <div class="links"><span>Learn more →</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">ABOUT</p>
+        <h2>Studio Ashbell</h2>
+        <p class="sub">Studio Ashbell is an indie game studio.
+          “Ashbell” comes from ash and bell — a sound that rings again from what is left after the fire.
+          We make games where you roll again after every failure, and the story stays with you after the end.</p>
+        <div class="values">
+          <div class="value"><b>The weight of a choice</b><p>One decision carries through to the ending.</p></div>
+          <div class="value"><b>Small and dense</b><p>Whether a short story or a long journey, you can play it through to the end.</p></div>
+          <div class="value"><b>Tactile direction</b><p>In-game direction where cutscenes and play never break apart.</p></div>
+        </div>
+      </div>
+      <img src="/assets/intro-wide.webp" alt="Studio Ashbell game intro image — golden bell logo">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <p class="kicker">CONTACT</p>
+      <h2>Contact</h2>
+      <p class="sub">For press, partnerships and customer support, reach us below. Official channels answer under the Studio Ashbell name.</p>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn primary" href="/presskit/">Press kit</a>
+        <a class="btn ghost" href="/support/">Support</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Studio Ashbell</span>
+    <span>
+      <a href="/presskit/">Press kit</a> · <a href="/">한국어</a> · <a href="/en/">English</a> · <a href="/ja/">日本語</a> ·
+      <a href="/support/">Support</a> · <a href="/privacy/">Privacy policy</a> · <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a>
+    </span>
+  </div>
+</footer>
+
+</body>
 </html>

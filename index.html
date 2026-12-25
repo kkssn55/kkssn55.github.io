@@ -1,378 +1,203 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R82BJ8SKHY"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-R82BJ8SKHY');
-  </script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="naver-site-verification" content="d3825167285f2fa0d016e3efd3c0b5f2243a3db2" />
-  <meta name="naver-site-verification" content="5dddd0c9297ab9535e43d1e14ea04fac1a22389a" />
-  <meta name="google-site-verification" content="rru4r0EG6uB3lSVa3xZjV3kzA41qAWaVHejTwhPkGJM" />
-  <meta name="google-site-verification" content="gHW_Kq0D6S1GeWoJ1M1j7YwcS8PzA3EW9NAtttt_fFA" />
-  <title>스튜디오 애쉬벨 — 애쉬벨: The Endless Roll | iOS·Android</title>
-  <meta name="description" content="스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 첫 게임 《애쉬벨: The Endless Roll》은 12면체 주사위 두 개로 싸우는 다크 판타지 로그라이크. 브라우저에서 5층까지 무료, App Store와 Google Play에서도 받을 수 있습니다." />
-  <meta name="keywords" content="스튜디오 애쉬벨, Studio Ashbell, 애쉬벨, 애쉬벨 게임, Ashbell, Ashbell: The Endless Roll, 애쉬벨: 디 엔드리스 롤, 주사위 로그라이크, 다이스 로그라이크, dice roguelike, 인디 게임, 웹 데모, App Store, Google Play, 안드로이드 게임" />
-  <meta name="author" content="Studio Ashbell" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://studioashbell.com/" />
-  <meta name="theme-color" content="#07060a" />
-  <meta name="color-scheme" content="dark" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스튜디오 애쉬벨 — Studio Ashbell</title>
+<meta name="description" content="스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 애쉬벨: The Endless Roll, 치즈냥 베이커리, 폰샵 느와르, 사기꾼의 저울을 만들고 있습니다.">
+<style>
+:root{
+  --bg:#070605; --bg2:#0e0c09; --card:#14110c; --line:#2a2317;
+  --gold:#d4a94e; --gold2:#f0d48a; --ember:#ff9a3c;
+  --text:#f3ead8; --muted:#b8ab90; --dim:#8a7f68;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="스튜디오 애쉬벨 · Studio Ashbell" />
-  <meta property="og:title" content="스튜디오 애쉬벨 — 애쉬벨: The Endless Roll | iOS·Android" />
-  <meta property="og:description" content="스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 《애쉬벨: The Endless Roll》은 12면체 주사위 두 개로 싸우는 다크 판타지 로그라이크. 브라우저에서 5층까지 무료이고, iPhone은 App Store, Android는 Google Play에서 받을 수 있습니다." />
-  <meta property="og:url" content="https://studioashbell.com/" />
-  <meta property="og:image" content="https://studioashbell.com/ashbell/assets/img/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Ashbell: The Endless Roll — a summoner holding a pair of twelve-sided dice before the moonlit tower gate" />
-  <meta property="og:locale" content="ko_KR" />
-  <meta property="og:locale:alternate" content="en_US" />
+/* header */
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);
+  background:rgba(7,6,5,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:14px}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.brand small{display:block;letter-spacing:.28em;font-size:10px;color:var(--gold);font-weight:700}
+.menu{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.menu a:hover{color:var(--gold2)}
+@media(max-width:640px){.menu{display:none}}
 
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="스튜디오 애쉬벨 — 애쉬벨: The Endless Roll | iOS·Android" />
-  <meta name="twitter:description" content="12면체 주사위 두 개로 싸우는 다크 판타지 로그라이크 《애쉬벨: The Endless Roll》, 브라우저에서 5층까지 무료. App Store와 Google Play에서도 받을 수 있습니다." />
-  <meta name="twitter:image" content="https://studioashbell.com/ashbell/assets/img/og.jpg" />
+/* hero */
+.hero{position:relative;text-align:center;padding:96px 24px 84px;overflow:hidden;
+  background:radial-gradient(720px 420px at 50% 18%,rgba(212,169,78,.18),transparent 65%),
+             radial-gradient(520px 320px at 50% 110%,rgba(255,154,60,.10),transparent 65%),var(--bg)}
+.hero img.ci{width:min(340px,72vw);aspect-ratio:1;object-fit:cover;border-radius:24px;
+  border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 90px rgba(212,169,78,.16)}
+.eyebrow{margin:34px 0 10px;letter-spacing:.42em;font-size:12px;color:var(--gold);font-weight:800}
+h1{margin:0;font-size:clamp(38px,6vw,64px);line-height:1.12;letter-spacing:-.02em}
+h1 .gold{color:var(--gold2)}
+.lead{max-width:640px;margin:22px auto 0;color:var(--muted);font-size:17px}
+.cta{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn:hover{filter:brightness(1.07)}
 
-  <link rel="icon" href="https://studioashbell.com/ashbell/assets/img/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="https://studioashbell.com/ashbell/assets/img/apple-touch-icon.png" />
+/* sections */
+section{padding:84px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{letter-spacing:.36em;font-size:11px;color:var(--gold);font-weight:800;margin:0 0 10px}
+h2{margin:0 0 14px;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:680px;margin:0}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://studioashbell.com/#organization",
-    "name": "Studio Ashbell",
-    "alternateName": ["스튜디오 애쉬벨", "Ashbell Studio"],
-    "url": "https://studioashbell.com/",
-    "logo": "https://studioashbell.com/ashbell/assets/img/apple-touch-icon.png",
-    "email": "contact@studioashbell.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Incheon",
-      "addressCountry": "KR"
-    },
-    "sameAs": [
-      "https://kkssn55.itch.io/ashbell-the-endless-roll",
-      "https://www.youtube.com/watch?v=F3OeuwKuyJU"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://studioashbell.com/#website",
-    "name": "스튜디오 애쉬벨 공식 사이트",
-    "alternateName": ["Studio Ashbell official site", "애쉬벨 공식 사이트"],
-    "url": "https://studioashbell.com/",
-    "inLanguage": ["ko", "en"],
-    "publisher": { "@id": "https://studioashbell.com/#organization" },
-    "about": { "@id": "https://studioashbell.com/ashbell/#videogame" }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "@id": "https://studioashbell.com/ashbell/#videogame",
-    "name": "Ashbell: The Endless Roll",
-    "alternateName": ["애쉬벨: 디 엔드리스 롤", "애쉬벨", "애쉬벨 게임", "Ashbell"],
-    "url": "https://studioashbell.com/ashbell/",
-    "image": "https://studioashbell.com/ashbell/assets/img/og.jpg",
-    "genre": ["Roguelike", "Role-playing game", "Strategy", "Dark fantasy"],
-    "gamePlatform": ["Web browser", "iOS", "Android"],
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "iOS, Android, Web browser",
-    "inLanguage": ["ko", "en", "ja", "zh-Hans"],
-    "playMode": "SinglePlayer",
-    "installUrl": "https://apps.apple.com/app/id6833347650",
-    "sameAs": [
-      "https://apps.apple.com/app/id6833347650",
-      "https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll",
-      "https://kkssn55.itch.io/ashbell-the-endless-roll",
-      "https://www.youtube.com/watch?v=F3OeuwKuyJU"
-    ],
-    "author": { "@id": "https://studioashbell.com/#organization" },
-    "publisher": { "@id": "https://studioashbell.com/#organization" },
-    "offers": {
-      "@type": "Offer",
-      "name": "Free web demo",
-      "price": "0",
-      "priceCurrency": "KRW",
-      "availability": "https://schema.org/InStock",
-      "url": "https://ashbellglobaldemo.vercel.app"
-    }
-  }
-  </script>
+/* games */
+.grid{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;
+  display:flex;flex-direction:column;gap:10px;transition:.2s}
+.card:hover{border-color:#4a3d22;transform:translateY(-2px)}
+.card.featured{grid-column:1/-1;background:
+  radial-gradient(600px 300px at 85% 0%,rgba(212,169,78,.16),transparent 60%),var(--card)}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.14em;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--gold2)}
+.badge.live{background:rgba(212,169,78,.14)}
+.badge.dev{color:var(--muted)}
+.badge.private{color:#ff9a8a;border-color:#4a2a22}
+.card h3{margin:2px 0 0;font-size:24px;letter-spacing:-.01em}
+.card h3 span{color:var(--dim);font-size:15px;font-weight:600;margin-left:8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .links{margin-top:auto;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700}
+.card .links span{color:var(--gold2)}
+.card .links a:hover{text-decoration:underline}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.meta b{color:var(--text);font-size:16px}
 
-  <style>
-    :root {
-      --ink: #f4efe6;
-      --muted: #a9a29a;
-      --gold: #f5b963;
-      --bg: #07060a;
-      --line: rgba(245, 185, 99, 0.22);
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(120% 80% at 50% -10%, rgba(245, 185, 99, 0.10), transparent 60%),
-        var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
-        "Malgun Gothic", "Noto Sans KR", sans-serif;
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 56px 24px 64px;
-    }
-    .eyebrow {
-      margin: 0 0 20px;
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(30px, 7vw, 44px);
-      line-height: 1.15;
-      letter-spacing: 0.01em;
-      font-weight: 600;
-    }
-    h1 .sub {
-      display: block;
-      margin-top: 8px;
-      font-size: clamp(15px, 3.4vw, 19px);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 400;
-    }
-    .lede {
-      margin: 22px 0 0;
-      font-size: 16px;
-      color: #ddd6cb;
-    }
-    .lede--en {
-      margin-top: 12px;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
-    .cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 32px 0 8px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: #17120a;
-      font-weight: 600;
-      font-size: 15px;
-      text-decoration: none;
-      border: 1px solid var(--gold);
-    }
-    .btn--ghost {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line);
-    }
-    h2 {
-      margin: 44px 0 10px;
-      font-size: 15px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-    }
-    section p { margin: 0 0 12px; font-size: 15px; color: #d7d1c7; }
-    .facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 22px;
-      margin: 14px 0 0;
-      padding: 0;
-      list-style: none;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .facts strong { color: var(--gold); font-size: 17px; margin-right: 4px; }
-    .feature { margin: 30px 0 0; }
-    .feature img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-    }
-    .shots {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin: 10px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .shots img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #0a0810;
-    }
-    @media (max-width: 540px) {
-      .shots {
-        display: flex;
-        overflow-x: auto;
-        gap: 8px;
-        padding-bottom: 4px;
-        scroll-snap-type: x proximity;
-        scrollbar-width: none;
-      }
-      .shots::-webkit-scrollbar { display: none; }
-      .shots li { flex: 0 0 auto; width: 62vw; scroll-snap-align: start; }
-    }
-    .links {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin: 16px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .links a {
-      display: block;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
-    }
-    .links span { display: block; color: var(--muted); font-size: 12.5px; }
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    footer a { color: var(--gold); text-decoration: none; }
-    /* contrast + updates/assets (2026-12-13) */   :root{--muted:#d8cdb6;--gold:#ffc978}   body{background-color:#0b0a12;color:#f7f1e5}   .lead,.muted,footer{color:#d8cdb6}   a{color:#ffc978}   .update-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}   .update-card{background:#171422;border:1px solid #3a334d;border-radius:16px;padding:20px}   .update-card h3{margin:0 0 8px;color:#f7f1e5}   .update-card p{color:#d8cdb6;margin:0}   .badge{display:inline-block;background:#ffc978;color:#1a1206;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:10px}   .asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:20px 0}   .asset-grid figure{margin:0}.asset-grid img{width:100%;height:auto;border:1px solid #3a334d;border-radius:14px;background:#000}   .asset-grid figcaption{color:#d8cdb6;font-size:14px;margin-top:6px}   :focus-visible{outline:3px solid #ffc978;outline-offset:3px} </style>
+/* about / intro */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split img{width:100%;border-radius:20px;border:1px solid var(--line);display:block}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:760px){.values{grid-template-columns:1fr}}
+.value{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.value b{color:var(--gold2)}
+.value p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+footer{padding:56px 0 64px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--gold2)}
+.draft-note{margin-top:28px;padding:14px 18px;border:1px dashed #4a3d22;border-radius:12px;color:var(--gold2);font-size:13px}
+</style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">Studio Ashbell &middot; 스튜디오 애쉬벨</p>
 
-    <h1>
-      애쉬벨 <span class="sub">The Endless Roll</span>
-    </h1>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="assets/studio-ashbell-ci.webp" alt="스튜디오 애쉬벨 CI">
+      <span>STUDIO ASHBELL<small>스튜디오 애쉬벨</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#games">게임</a>
+      <a href="#about">스튜디오</a>
+      <a href="#contact">문의</a>
+      <a href="/en/">English</a>
+    </nav>
+  </div>
+</header>
 
-    <p class="lede">
-      신이 남긴 주사위를 굴려, 시간이 멈춘 30층 탑을 오릅니다. 길을 고르고, 싸우고,
-      대가는 나중에 치릅니다.
-    </p>
-    <p class="lede lede--en">
-      Roll the dice a god left behind, and climb a thirty-floor tower where time has stopped.
-      Pick your path, fight, and pay the price later.
-    </p>
+<main id="top">
+  <section class="hero">
+    <img class="ci" src="assets/studio-ashbell-ci.webp" alt="스튜디오 애쉬벨 CI — 금색 종과 불꽃">
+    <p class="eyebrow">STUDIO ASHBELL</p>
+    <h1>재 속에서 종이 울리면,<br><span class="gold">이야기가 시작됩니다.</span></h1>
+    <p class="lead">스튜디오 애쉬벨은 실패해도 다시 굴리고, 끝나도 이야기가 남는 게임을 만드는 인디 게임 스튜디오입니다.</p>
+    <div class="cta"><a class="btn primary" href="#games">게임 보기</a><a class="btn ghost" href="#about">스튜디오 소개</a></div>
+  </section>
 
-    <div class="cta">
-      <a class="btn" href="https://studioashbell.com/ashbell/">공식 사이트 열기 &rarr;</a>
-      <a class="btn btn--ghost" href="https://apps.apple.com/app/id6833347650">App Store (iOS)</a>
-      <a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll">Google Play (Android)</a>
-      <a class="btn btn--ghost" href="https://ashbellglobaldemo.vercel.app">무료 웹 데모 &middot; 5층까지</a>
+  <section id="games">
+    <div class="wrap">
+      <p class="kicker">GAMES</p>
+      <h2>게임</h2>
+      <p class="sub">출시된 게임부터 개발 중인 프로젝트까지, 스튜디오 애쉬벨의 이야기들입니다.</p>
+      <div class="grid">
+        <a class="card featured" href="/ashbell/">
+          <span class="badge live">출시</span>
+          <h3>애쉬벨 <span>The Endless Roll</span></h3>
+          <p>주사위를 굴려 탑을 오르는 로그라이트. 실패해도 다시 굴리고, 한 번의 선택이 결말까지 이어집니다.</p>
+          <div class="links"><span>자세히 보기 →</span></div>
+        </a>
+        <a class="card" href="/cheese-cat-bakery/">
+          <span class="badge dev">개발 중</span>
+          <h3>치즈냥 베이커리</h3>
+          <p>고양이들이 운영하는 베이커리 경영 시뮬레이션. 계속 영업하며 가게를 키우고, 서빙과 제작은 반자동으로 흘러갑니다.</p>
+        <div class="links"><span>자세히 보기 →</span></div></a>
+        <a class="card" href="/pawnshop-noir/">
+          <span class="badge live">공개</span>
+          <h3>폰샵 느와르 <span>Pawnshop Noir</span></h3>
+          <p>비 오는 밤 전당포, 15분 다이아몬드 분기. UV 감정으로 숨겨진 흔적을 찾아야 진실을 추궁할 수 있습니다.</p>
+          <div class="links"><span>자세히 보기 →</span></div>
+        </a>
+        <a class="card" href="/scales-of-the-swindler/">
+          <span class="badge dev">개발 중</span>
+          <h3>사기꾼의 저울</h3>
+          <p>저울 위에 진실과 거짓을 올려놓는 이야기. 무엇을 믿고, 무엇을 속일 것인가.</p>
+        <div class="links"><span>자세히 보기 →</span></div></a>
+        <a class="card" href="/coming-soon/">
+          <span class="badge dev">미공개 프로젝트</span>
+          <h3>미공개 프로젝트</h3>
+          <p>유명 IP가 어드벤처로 다시 태어난다?</p>
+          <p>자세한 이야기는 아직 비밀이에요. 공개를 기다려 주세요.</p>
+        <div class="links"><span>자세히 보기 →</span></div></a>
+      </div>
     </div>
+  </section>
 
-    <ul class="facts">
-      <li><strong>30</strong>층</li>
-      <li><strong>14</strong>보스</li>
-      <li><strong>9</strong>영웅</li>
-      <li><strong>61</strong>유물</li>
-    </ul>
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">ABOUT</p>
+        <h2>스튜디오 애쉬벨</h2>
+        <p class="sub">스튜디오 애쉬벨은 인디 게임 스튜디오입니다.
+          “애쉬벨”은 재(ash)와 종(bell) — 다 타고 남은 자리에서 다시 울리는 소리를 뜻합니다.
+          실패해도 다시 굴리고, 끝나도 이야기가 남는 게임을 지향합니다.</p>
+        <div class="values">
+          <div class="value"><b>선택의 무게</b><p>한 번의 결정이 엔딩까지 이어지는 구조.</p></div>
+          <div class="value"><b>작고 밀도 높게</b><p>짧은 이야기여도, 긴 여정이어도 끝까지 완주할 수 있게.</p></div>
+          <div class="value"><b>손맛 있는 연출</b><p>컷신과 플레이가 끊기지 않는 인게임 연출.</p></div>
+        </div>
+      </div>
+      <img src="assets/intro-wide.webp" alt="스튜디오 애쉬벨 게임 인트로 이미지 — 금색 종 로고">
+    </div>
+  </section>
 
-    <figure class="feature">
-      <img src="assets/feature-ko.webp" width="1024" height="500" alt="어두운 성당 앞 다리 위로 네 명의 영웅이 걸어가는 애쉬벨 키아트" />
-    </figure>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <p class="kicker">CONTACT</p>
+      <h2>문의</h2>
+      <p class="sub">보도, 협업, 고객지원 문의는 아래로 보내 주세요. 공식 채널에는 스튜디오 애쉬벨 명의로 답합니다.</p>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn primary" href="/presskit/">프레스킷</a>
+        <a class="btn ghost" href="/support/">고객지원</a>
+        <a class="btn ghost" href="https://kkssn55.itch.io">itch.io</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <ul class="shots">
-      <li><img src="assets/shot-01.webp" width="480" height="1043" alt="주사위 두 개를 굴려 공격과 방어를 고르는 전투 화면" loading="lazy" /></li>
-      <li><img src="assets/shot-02.webp" width="480" height="1043" alt="이셀의 이야기와 능력, 강화를 살펴보는 영웅 화면" loading="lazy" /></li>
-      <li><img src="assets/shot-03.webp" width="480" height="1043" alt="백 번 죽은 불멸왕과 맞서 보스 기믹을 읽는 전투 화면" loading="lazy" /></li>
-    </ul>
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Studio Ashbell · 스튜디오 애쉬벨</span>
+    <span>
+      <a href="/presskit/">프레스킷</a> · <a href="/en/">English</a> ·
+      <a href="/support/">고객지원</a> · <a href="/privacy/">개인정보 처리방침</a> · <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a>
+    </span>
+  </div>
+</footer>
 
-    <section>
-      <h2>스튜디오 애쉬벨</h2>
-      <p>
-        스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 다크 판타지 로그라이크
-        《애쉬벨: The Endless Roll》을 만들고 있습니다. 12면체 주사위 두 개로 싸우는
-        게임이고, 한국어·영어·일본어·중국어(간체)를 지원합니다.
-      </p>
-      <p>
-        브라우저에서 5층까지 무료로 해 볼 수 있습니다. iPhone은 App Store, Android는
-        Google Play에서 받을 수 있습니다.
-      </p>
-    </section>
-
-    <section>
-      <h2>About Studio Ashbell</h2>
-      <p>
-        Studio Ashbell is an independent game studio. We are making <em>Ashbell: The Endless
-        Roll</em>, a dark-fantasy roguelike played with a pair of twelve-sided dice, in Korean,
-        English, Japanese and Simplified Chinese.
-      </p>
-      <p>
-        The first five floors are free to play in your browser. The game is out on iPhone
-        through the App Store and on Android through Google Play.
-      </p>
-    </section>
-
-    <section>
-      <h2>링크</h2>
-      <ul class="links">
-        <li><a href="https://studioashbell.com/ashbell/">애쉬벨 공식 사이트<span>게임 소개 · 영웅 · 보스 · 세계</span></a></li>
-        <li><a href="https://ashbellglobaldemo.vercel.app">무료 웹 데모<span>브라우저에서 5층까지</span></a></li>
-        <li><a href="https://apps.apple.com/app/id6833347650">App Store (iOS)<span>iPhone에서 받기</span></a></li>
-        <li><a href="https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll">Google Play (Android)<span>Android에서 받기</span></a></li>
-        <li><a href="https://kkssn55.itch.io/ashbell-the-endless-roll">itch.io<span>데모 페이지</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=F3OeuwKuyJU">공식 트레일러<span>YouTube</span></a></li>
-        <li><a href="https://www.gamemeca.com/view.php?gid=1785218">보도 기사<span>GameMeca, 2026.12.10</span></a></li>
-        <li><a href="https://www.gamechosun.co.kr/webzine/article/view.php?no=228809">보도 기사<span>GameChosun, 2026.12.10</span></a></li>
-        <li><a href="https://madfox.dev/indie_en/indie-strategy-games-mobile-crownfall">보도 기사<span>Mad Fox Games, 2026.12.12 · EN</span></a></li>
-        <li><a href="https://madfox.dev/indie/indie-strategy-games-mobile-crownfall">보도 기사<span>Mad Fox Games, 2026.12.12 · RU</span></a></li>
-      </ul>
-    </section>
-
-    <footer>
-      <p>
-        &copy; 2026 스튜디오 애쉬벨 · Studio Ashbell. 《애쉬벨: The Endless Roll》과 게임 아트의
-        저작권은 스튜디오 애쉬벨에 있습니다.
-      </p>
-      <p>
-        문의 · 보도 자료: <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a><br />
-        스튜디오 애쉬벨 · 사업자등록번호 883-56-00979
-      </p>
-    </footer>
-  <section id="updates" aria-labelledby="updates-title"><h2 id="updates-title">최신 업데이트</h2><p class="muted">2026년 12월 13일 기준 스토어 심사 현황입니다. 심사 중인 버전은 아직 스토어에 반영되지 않았습니다.</p><div class="update-grid"><article class="update-card"><span class="badge">심사 대기</span><h3>iOS 1.0.8 (144)</h3><p>App Store 심사를 기다리고 있습니다. 통과 후 업데이트로 배포됩니다.</p></article><article class="update-card"><span class="badge">검토 중</span><h3>Android 1.1.1 (158)</h3><p>Google Play 검토 중입니다. 검토가 끝나면 업데이트로 배포됩니다.</p></article><article class="update-card"><span class="badge">주요 내용</span><h3>어나더타워 · 광고 제거</h3><p>어나더타워 콘텐츠와 광고 제거 인앱결제 관련 업데이트를 포함합니다.</p></article></div></section><section id="assets" aria-labelledby="assets-title"><h2 id="assets-title">미디어 자산</h2><p class="muted">키아트와 스크린샷 원본은 <a href="/presskit/">프레스킷</a>에서 내려받을 수 있습니다.</p><div class="asset-grid"><figure><a href="/assets/feature-ko.webp" download><img src="/assets/feature-ko.webp" alt="애쉬벨 키아트" loading="lazy"></a><figcaption>키아트 다운로드</figcaption></figure><figure><a href="/assets/shot-01.webp" download><img src="/assets/shot-01.webp" alt="애쉬벨 스크린샷 1" loading="lazy"></a><figcaption>스크린샷 1</figcaption></figure><figure><a href="/assets/shot-02.webp" download><img src="/assets/shot-02.webp" alt="애쉬벨 스크린샷 2" loading="lazy"></a><figcaption>스크린샷 2</figcaption></figure><figure><a href="/assets/shot-03.webp" download><img src="/assets/shot-03.webp" alt="애쉬벨 스크린샷 3" loading="lazy"></a><figcaption>스크린샷 3</figcaption></figure></div><p><a href="/presskit/">프레스킷 전체 보기</a> · <a href="/en/">English</a> · <a href="/support/">고객지원</a> · <a href="/privacy/">개인정보 처리방침</a></p></section></main>
-<style>/* mobile overflow fixes (2026-12-13) */@media (max-width:640px){html,body{overflow-x:hidden!important}*,*::before,*::after{box-sizing:border-box}img,video,iframe,svg,canvas{max-width:100%!important}img,video{height:auto!important}main,section,article,header,footer,div,li,dd,dt,td,th{min-width:0}p,li,dd,dt,td,th,h1,h2,h3,h4,a{overflow-wrap:break-word}a[href^="mailto:"]{overflow-wrap:anywhere}table{width:100%;max-width:100%}th,td{overflow-wrap:anywhere}pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}dl{grid-template-columns:minmax(64px,88px) minmax(0,1fr)!important;column-gap:12px!important}dd{margin-left:0!important;overflow-wrap:anywhere}.grid,.cards,.features,.updates,.assets,.shots{grid-template-columns:minmax(0,1fr)!important}.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}.btn,.cta a{max-width:100%;white-space:normal;text-align:center}.cta a{display:inline-flex;align-items:center;min-height:44px}footer a,nav a{display:inline-block;padding-top:6px;padding-bottom:6px}main{padding-left:18px!important;padding-right:18px!important}}</style></body>
+</body>
 </html>

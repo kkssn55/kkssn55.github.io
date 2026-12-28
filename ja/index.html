@@ -100,7 +100,23 @@ h2{margin:0 0 14px;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
 .card p{margin:0;color:var(--muted);font-size:15px}
 .card .links{margin-top:auto;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700}
 .card .links span{color:var(--gold2)}
+.card .links a{color:var(--gold2)}
 .card .links a:hover{text-decoration:underline}
+.card.featured.boomhill{display:grid;grid-template-columns:1.08fr 1fr;padding:0;overflow:hidden;align-items:stretch}
+.card.boomhill .bh-media{display:block;background:#0a0908;border-right:1px solid var(--line);min-height:100%}
+.card.boomhill .bh-media img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
+.card.boomhill:hover .bh-media img{transform:scale(1.03)}
+.card.boomhill .bh-body{display:flex;flex-direction:column;gap:10px;padding:32px}
+.card.boomhill h3 a:hover{color:var(--gold2)}
+.card .links a.dc-link{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;background:#5865f2;color:#fff;font-size:13px;box-shadow:0 6px 18px rgba(88,101,242,.30)}
+.card .links a.dc-link:hover{text-decoration:none;filter:brightness(1.08)}
+.card p.replay-line{font-size:12px;color:var(--dim);letter-spacing:.01em}
+.card p.replay-line .no{white-space:nowrap}
+@media(max-width:760px){
+  .card.featured.boomhill{grid-template-columns:1fr}
+  .card.boomhill .bh-media{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+  .card.boomhill .bh-body{padding:24px 22px 26px}
+}
 .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13px}
 .meta b{color:var(--text);font-size:16px}
 
@@ -176,6 +192,21 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);color:var(--dim);fon
           <p>サイコロを振って塔をのぼるローグライト。失敗しても何度でも振り直し、たった一つの選択が結末までつながります。</p>
           <div class="links"><span>itch.ioで見る →</span></div>
         </a>
+        <article class="card featured boomhill">
+          <a class="bh-media" href="/boomhill/" aria-label="붐힐: 물풍선 군도 ページ（韓国語）">
+            <img src="/boomhill/assets/key-art-card.webp" alt="붐힐: 물풍선 군도 キービジュアル — カートゥーン調の島の街とキャラクターたち" width="960" height="540" loading="lazy">
+          </a>
+          <div class="bh-body">
+            <span class="badge dev">開発中 · 韓国限定</span>
+            <h3><a href="/boomhill/">붐힐: 물풍선 군도</a></h3>
+            <p>ストーリーモードとマルチプレイモードで構成された、アドベンチャー形式とセミボスレイドのゲームです。開発中、サービスは韓国国内限定です。</p>
+            <p class="replay-line">韓国限定 · NEXON REPLAY · <span class="no">REPLAY No. RL-26G-BH-2T7FG-Z</span></p>
+            <div class="links">
+              <a href="/boomhill/">詳しく見る（韓国語）→</a>
+              <a class="dc-link" href="https://discord.gg/XKKjxJsPTt" target="_blank" rel="noopener">公式Discord ↗</a>
+            </div>
+          </div>
+        </article>
         <a class="card" href="/cheese-cat-bakery/">
           <span class="badge dev">開発中</span>
           <h3>チーズニャン・ベーカリー</h3>

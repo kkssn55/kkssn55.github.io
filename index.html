@@ -28,7 +28,7 @@
 })();
 </script>
 <title>스튜디오 애쉬벨 — Studio Ashbell</title>
-<meta name="description" content="스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 애쉬벨: The Endless Roll, 치즈냥 베이커리, 폰샵 느와르, 사기꾼의 저울을 만들고 있습니다.">
+<meta name="description" content="스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 애쉬벨: The Endless Roll, 치즈냥 베이커리, 폰샵 느와르, 사기꾼의 저울, 붐힐: 물풍선 군도를 만들고 있습니다.">
 <link rel="canonical" href="https://studioashbell.com/">
 <link rel="alternate" hreflang="ko" href="https://studioashbell.com/">
 <link rel="alternate" hreflang="en" href="https://studioashbell.com/en/">
@@ -37,7 +37,7 @@
 <link rel="alternate" hreflang="x-default" href="https://studioashbell.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="스튜디오 애쉬벨 — Studio Ashbell">
-<meta property="og:description" content="스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 애쉬벨: The Endless Roll, 치즈냥 베이커리, 폰샵 느와르, 사기꾼의 저울을 만들고 있습니다.">
+<meta property="og:description" content="스튜디오 애쉬벨은 인디 게임 스튜디오입니다. 애쉬벨: The Endless Roll, 치즈냥 베이커리, 폰샵 느와르, 사기꾼의 저울, 붐힐: 물풍선 군도를 만들고 있습니다.">
 <meta property="og:image" content="https://studioashbell.com/assets/feature-ko.webp">
 <meta name="theme-color" content="#070605">
 <style>
@@ -123,7 +123,23 @@ h2{margin:0 0 14px;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
 .card p{margin:0;color:var(--muted);font-size:15px}
 .card .links{margin-top:auto;padding-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700}
 .card .links span{color:var(--gold2)}
+.card .links a{color:var(--gold2)}
 .card .links a:hover{text-decoration:underline}
+.card.featured.boomhill{display:grid;grid-template-columns:1.08fr 1fr;padding:0;overflow:hidden;align-items:stretch}
+.card.boomhill .bh-media{display:block;background:#0a0908;border-right:1px solid var(--line);min-height:100%}
+.card.boomhill .bh-media img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
+.card.boomhill:hover .bh-media img{transform:scale(1.03)}
+.card.boomhill .bh-body{display:flex;flex-direction:column;gap:10px;padding:32px}
+.card.boomhill h3 a:hover{color:var(--gold2)}
+.card .links a.dc-link{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;background:#5865f2;color:#fff;font-size:13px;box-shadow:0 6px 18px rgba(88,101,242,.30)}
+.card .links a.dc-link:hover{text-decoration:none;filter:brightness(1.08)}
+.card p.replay-line{font-size:12px;color:var(--dim);letter-spacing:.01em}
+.card p.replay-line .no{white-space:nowrap}
+@media(max-width:760px){
+  .card.featured.boomhill{grid-template-columns:1fr}
+  .card.boomhill .bh-media{border-right:0;border-bottom:1px solid var(--line);min-height:0}
+  .card.boomhill .bh-body{padding:24px 22px 26px}
+}
 .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13px}
 .meta b{color:var(--text);font-size:16px}
 
@@ -199,6 +215,21 @@ footer{padding:56px 0 64px;border-top:1px solid var(--line);color:var(--dim);fon
           <p>주사위를 굴려 탑을 오르는 로그라이트. 실패해도 다시 굴리고, 한 번의 선택이 결말까지 이어집니다.</p>
           <div class="links"><span>itch.io에서 보기 →</span></div>
         </a>
+        <article class="card featured boomhill">
+          <a class="bh-media" href="/boomhill/" aria-label="붐힐: 물풍선 군도 자세히 보기">
+            <img src="/boomhill/assets/key-art-card.webp" alt="붐힐: 물풍선 군도 키비주얼 — 붐힐 마을과 캐릭터들" width="960" height="540" loading="lazy">
+          </a>
+          <div class="bh-body">
+            <span class="badge dev">개발 중 · 비공개 테스트 준비 중</span>
+            <h3><a href="/boomhill/">붐힐: 물풍선 군도</a></h3>
+            <p>스토리 및 멀티플레이 모드로 구성되어 있으며, 스토리는 어드벤처 형식에 세미 보스레이드로 구성되어 있습니다.</p>
+            <p class="replay-line">대한민국 한정 · NEXON REPLAY · <span class="no">REPLAY No. RL-26G-BH-2T7FG-Z</span></p>
+            <div class="links">
+              <a href="/boomhill/">자세히 보기 →</a>
+              <a class="dc-link" href="https://discord.gg/XKKjxJsPTt" target="_blank" rel="noopener">공식 디스코드 참여 ↗</a>
+            </div>
+          </div>
+        </article>
         <a class="card" href="/cheese-cat-bakery/">
           <span class="badge dev">개발 중</span>
           <h3>치즈냥 베이커리</h3>

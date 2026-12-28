@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>붐힐: 물풍선 군도 — 스튜디오 애쉬벨</title>
+<meta name="description" content="붐힐: 물풍선 군도는 스토리 및 멀티플레이 모드로 구성되어 있으며, 스토리는 어드벤처 형식에 세미 보스레이드로 구성되어 있습니다. 개발 중 · 비공개 테스트 준비 중 · 대한민국 한정.">
+<link rel="canonical" href="https://studioashbell.com/boomhill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Ashbell">
+<meta property="og:title" content="붐힐: 물풍선 군도 — 스튜디오 애쉬벨">
+<meta property="og:description" content="스토리 및 멀티플레이 모드로 구성되어 있으며, 스토리는 어드벤처 형식에 세미 보스레이드로 구성되어 있습니다. 개발 중 · 비공개 테스트 준비 중 · 대한민국 한정.">
+<meta property="og:url" content="https://studioashbell.com/boomhill/">
+<meta property="og:image" content="https://studioashbell.com/boomhill/assets/key-art.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070605">
+<style>
+:root{
+  --bg:#070605; --bg2:#0e0c09; --card:#14110c; --line:#2a2317;
+  --gold:#d4a94e; --gold2:#f0d48a; --ember:#ff9a3c;
+  --aqua:#6fd0f5; --aqua2:#bfeaff;
+  --discord:#5865f2;
+  --text:#f3ead8; --muted:#b8ab90; --dim:#8a7f68;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:rgba(7,6,5,.84);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.14em;font-size:14px;white-space:nowrap}
+.brand img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.brand small{display:block;letter-spacing:.28em;font-size:10px;color:var(--gold);font-weight:700}
+.nav-right{display:flex;align-items:center;gap:24px}
+.menu{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.menu a:hover{color:var(--gold2)}
+.nav-dc{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;
+  background:var(--discord);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+  box-shadow:0 6px 20px rgba(88,101,242,.30);transition:filter .15s}
+.nav-dc:hover{filter:brightness(1.1)}
+@media(max-width:820px){.menu{display:none}}
+@media(max-width:560px){
+  .nav{height:auto;padding-top:10px;padding-bottom:10px;gap:10px}
+  .brand{font-size:12px}
+  .brand img{width:34px;height:34px}
+}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:56px 0 76px;overflow:hidden;
+  background:radial-gradient(760px 460px at 50% 6%,rgba(111,208,245,.16),transparent 62%),
+             radial-gradient(640px 420px at 50% 108%,rgba(212,169,78,.12),transparent 65%),var(--bg)}
+.badges{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:0 auto 20px;max-width:900px}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.06em;
+  padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(255,255,255,.02)}
+.no{white-space:nowrap}
+@media(max-width:560px){.badge{font-size:11px;padding:6px 11px}}
+.badge.dev{color:var(--muted)}
+.badge.kr{color:var(--aqua2);border-color:rgba(111,208,245,.38);background:rgba(111,208,245,.08)}
+.badge.replay{gap:4px;color:var(--gold2);border-color:rgba(212,169,78,.45);background:rgba(212,169,78,.10);letter-spacing:.02em}
+h1{margin:0;font-size:clamp(36px,6.4vw,64px);line-height:1.12;letter-spacing:-.02em}
+h1 .gold{color:var(--gold2)}
+.lead{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:17px}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;
+  font-weight:800;font-size:15px;line-height:1.3;transition:filter .15s,border-color .15s}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1407}
+.btn.discord{background:var(--discord);color:#fff;box-shadow:0 12px 34px rgba(88,101,242,.34)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn.ghost:hover{border-color:#4a3d22}
+.btn:hover{filter:brightness(1.08)}
+.keyfig{margin:40px auto 0;max-width:960px}
+.keyfig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;
+  border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 90px rgba(111,208,245,.10)}
+
+/* sections */
+section{padding:76px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{letter-spacing:.36em;font-size:11px;color:var(--gold);font-weight:800;margin:0 0 10px}
+h2{margin:0 0 14px;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.22}
+.sub{color:var(--muted);max-width:720px;margin:0;font-size:16px}
+
+/* features */
+.features{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.features{grid-template-columns:1fr}}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.feature b{display:block;color:var(--gold2);font-size:17px;margin-bottom:4px;letter-spacing:-.01em}
+.feature p{margin:0;color:var(--muted);font-size:15px}
+
+/* videos */
+.videos{margin-top:34px;display:grid;gap:26px;justify-items:center}
+.video{width:100%;max-width:900px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .cap{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding:14px 8px 6px}
+.video .cap b{font-size:16px}
+.video .cap span{font-size:13px;color:var(--dim)}
+
+/* screenshots */
+.shots{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.shots{grid-template-columns:1fr}}
+.shot{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{padding:11px 16px 13px;font-size:13px;color:var(--muted)}
+
+/* game info */
+.info{margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+.info div{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:15px 20px}
+.info dt{font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--gold);margin-bottom:3px}
+.info dd{margin:0;font-size:15px;color:var(--text);overflow-wrap:anywhere}
+.info dd a{color:var(--aqua2);font-weight:700}
+.info dd a:hover{text-decoration:underline}
+
+/* discord band */
+.dcband{padding:64px 0}
+.dcbox{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;
+  background:radial-gradient(520px 260px at 0% 0%,rgba(88,101,242,.22),transparent 65%),var(--card);
+  border:1px solid var(--line);border-radius:24px;padding:34px 36px}
+.dcbox h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 8px}
+.dcbox .sub{font-size:15px}
+@media(max-width:700px){.dcbox{padding:28px 22px}}
+
+/* footer */
+footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;background:var(--bg2)}
+.notice{margin:0 0 26px;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:rgba(212,169,78,.05)}
+.notice strong{display:block;color:var(--gold2);font-size:15px;letter-spacing:.04em;margin-bottom:6px}
+.notice p{margin:0;line-height:1.7;color:var(--muted);overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+.foot a:hover{color:var(--gold2)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"붐힐: 물풍선 군도","url":"https://studioashbell.com/boomhill/","image":"https://studioashbell.com/boomhill/assets/key-art.webp","description":"스토리 및 멀티플레이 모드로 구성되어 있으며, 스토리는 어드벤처 형식에 세미 보스레이드로 구성되어 있습니다.","genre":["액션","어드벤처"],"gamePlatform":["Steam","Google Play","App Store"],"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":"Studio Ashbell","url":"https://studioashbell.com/"}}
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <img src="/assets/studio-ashbell-ci.webp" alt="스튜디오 애쉬벨 CI">
+      <span>STUDIO ASHBELL<small>스튜디오 애쉬벨</small></span>
+    </a>
+    <div class="nav-right">
+      <nav class="menu" aria-label="페이지 메뉴">
+        <a href="#about">소개</a>
+        <a href="#videos">영상</a>
+        <a href="#shots">스크린샷</a>
+        <a href="#info">게임 정보</a>
+      </nav>
+      <a class="nav-dc" href="https://discord.gg/XKKjxJsPTt" target="_blank" rel="noopener">디스코드 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="badges">
+        <span class="badge dev">개발 중 · 비공개 테스트 준비 중</span>
+        <span class="badge kr">대한민국 한정</span>
+        <span class="badge replay">NEXON REPLAY · <span class="no">REPLAY No. RL-26G-BH-2T7FG-Z</span></span>
+      </div>
+      <h1>붐힐: <span class="gold">물풍선 군도</span></h1>
+      <p class="lead">스토리 및 멀티플레이 모드로 구성되어 있으며, 스토리는 어드벤처 형식에 세미 보스레이드로 구성되어 있습니다.</p>
+      <div class="cta">
+        <a class="btn discord" href="https://discord.gg/XKKjxJsPTt" target="_blank" rel="noopener">공식 디스코드 참여하기 ↗</a>
+        <a class="btn ghost" href="#videos">영상 보기</a>
+      </div>
+      <figure class="keyfig">
+        <img src="/boomhill/assets/key-art.webp" alt="붐힐: 물풍선 군도 키비주얼 — 붐힐 마을과 캐릭터들" width="1600" height="900">
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <p class="kicker">ABOUT</p>
+      <h2>물풍선과 함께 떠나는 어드벤처, 그리고 보스 레이드</h2>
+      <p class="sub">붐힐: 물풍선 군도는 스토리 및 멀티플레이 모드로 구성되어 있으며, 스토리는 어드벤처 형식에 세미 보스레이드로 구성되어 있습니다. 지금은 개발 중이며 비공개 테스트를 준비하고 있습니다.</p>
+      <div class="features">
+        <div class="feature">
+          <b>스토리 어드벤처</b>
+          <p>어드벤처 형식으로 이어지는 스토리와 세미 보스레이드. 붐힐 군도를 무대로 이야기가 펼쳐집니다.</p>
+        </div>
+        <div class="feature">
+          <b>십자(+) 물줄기 연쇄</b>
+          <p>물풍선이 터지면 십자(+) 방향으로 뻗는 물줄기가 이어지며 연쇄로 터집니다.</p>
+        </div>
+        <div class="feature">
+          <b>솔로 &amp; 온라인 협동 보스 레이드</b>
+          <p>혼자서도, 온라인 협동으로도 도전하는 보스 레이드. 난이도는 쉬움 · 보통 · 어려움 3단계로 준비하고 있습니다.</p>
+        </div>
+        <div class="feature">
+          <b>Steam · Google Play · App Store 예정</b>
+          <p>세 플랫폼 출시를 준비하고 있으며, 서비스 지역은 대한민국 한정입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <p class="kicker">VIDEOS</p>
+      <h2>영상</h2>
+      <p class="sub">시네마틱 티저와 4인 멀티플레이 보스 레이드(대왕문어) 플레이 영상입니다.</p>
+      <div class="videos">
+        <div class="video">
+          <div class="frame">
+            <iframe src="https://www.youtube.com/embed/51sF5Z6t3G0" title="붐힐: 물풍선 군도 — 시네마틱 티저" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="cap"><b>시네마틱 티저</b><span>붐힐: 물풍선 군도</span></div>
+        </div>
+        <div class="video">
+          <div class="frame">
+            <iframe src="https://www.youtube.com/embed/KF-coxQk1Ek" title="붐힐: 물풍선 군도 — 4인 멀티플레이 보스 레이드 (대왕문어)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="cap"><b>4인 멀티플레이 보스 레이드 (대왕문어)</b><span>플레이 영상</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots" class="alt">
+    <div class="wrap">
+      <p class="kicker">SCREENSHOTS</p>
+      <h2>인게임 스크린샷</h2>
+      <div class="shots">
+        <figure class="shot">
+          <img src="/boomhill/assets/shot-octopus.webp" alt="대왕문어 보스 레이드 — 4인 협동 플레이 화면" width="1280" height="720" loading="lazy">
+          <figcaption>대왕문어 보스 레이드 · 4인 협동</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/boomhill/assets/shot-golem-1.webp" alt="세미 보스레이드 — 거대한 골렘이 깨어나는 장면" width="1280" height="720" loading="lazy">
+          <figcaption>세미 보스레이드 · 거대한 골렘</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="/boomhill/assets/shot-golem-2.webp" alt="커다란 물방울에 가둔 보스 — 보스 브레이크 장면" width="1280" height="720" loading="lazy">
+          <figcaption>커다란 물방울에 가두면 승리!</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="wrap">
+      <p class="kicker">GAME INFO</p>
+      <h2>게임 정보</h2>
+      <dl class="info">
+        <div><dt>제목</dt><dd>붐힐: 물풍선 군도</dd></div>
+        <div><dt>장르</dt><dd>3D 탑뷰 액션 어드벤처 · 보스 레이드</dd></div>
+        <div><dt>플랫폼</dt><dd>Steam · Google Play · App Store 예정</dd></div>
+        <div><dt>서비스 지역</dt><dd>대한민국 한정</dd></div>
+        <div><dt>상태</dt><dd>개발 중 · 비공개 테스트 준비 중</dd></div>
+        <div><dt>콘텐츠 고유번호</dt><dd><span class="no">REPLAY No. RL-26G-BH-2T7FG-Z</span></dd></div>
+        <div><dt>공식 디스코드</dt><dd><a href="https://discord.gg/XKKjxJsPTt" target="_blank" rel="noopener">discord.gg/XKKjxJsPTt ↗</a></dd></div>
+        <div><dt>문의</dt><dd><a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="dcband">
+    <div class="wrap">
+      <div class="dcbox">
+        <div>
+          <p class="kicker">OFFICIAL DISCORD</p>
+          <h2>공식 디스코드에서 개발 소식을 받아보세요</h2>
+          <p class="sub">붐힐: 물풍선 군도의 개발 근황과 비공개 테스트 소식은 공식 디스코드에서 안내합니다.</p>
+        </div>
+        <a class="btn discord" href="https://discord.gg/XKKjxJsPTt" target="_blank" rel="noopener">공식 디스코드 참여하기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="notice">
+  <div class="wrap">
+    <div class="notice">
+      <strong><span class="no">REPLAY No. RL-26G-BH-2T7FG-Z</span></strong>
+      <p>본 콘텐츠는 (주)넥슨코리아의 IP를 활용하여 제작된 2차 창작물이며, (주)넥슨코리아의 공식적인 입장을 대변하지 않습니다.</p>
+      <p>© 2026 NEXON Korea Corporation &amp; Studio Ashbell All Rights Reserved.</p>
+    </div>
+    <div class="foot">
+      <span>© 2026 Studio Ashbell · 스튜디오 애쉬벨</span>
+      <span>
+        <a href="/">← 스튜디오 애쉬벨</a> · <a href="/support/">고객지원</a> · <a href="/privacy/">개인정보 처리방침</a> · <a href="mailto:contact@studioashbell.com">contact@studioashbell.com</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
